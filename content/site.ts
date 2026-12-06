@@ -79,6 +79,14 @@ export const site = {
    * فقط پنجرهٔ رمز باز می‌کند؛ پس فعلاً به صفحهٔ کافه‌بازارش لینک می‌دهیم. آن روز
    * این خط می‌شود https://bamboo.delphidigitalis.com — در رزومه‌ها (tools/cv) هم.
    */
+  /*
+   * روز انتشار رسمی بامبو، فقط این‌ها عوض می‌شوند (هر کدام در هر دو فایل content/en.ts و fa.ts):
+   *   ui.bamboo.status           «… انتشار رسمی به‌زودی»   ← بدون «به‌زودی»
+   *   ui.project.bamboo.status   «منتشرشده · معرفی رسمی به‌زودی»  ← «منتشرشده»
+   *   ui.now                     «مشغول: انتشار رسمی بامبو»  ← کار بعدی
+   * و در همین فایل bambooMyket، اگر مایکت هم منتشر کرده باشد. برای سبز شدن نقطهٔ وضعیت بامبو،
+   * کلاس soon را در components/Home.tsx و ProjectPage.tsx بردار.
+   */
   delphi: {
     site: "https://delphidigitalis.com",
     bamboo: "https://cafebazaar.ir/app/com.delphidigital.bamboo",

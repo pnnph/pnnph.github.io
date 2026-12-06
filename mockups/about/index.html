@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- MOCKUP ONLY — a proposed About page. Story text from content/*.ts (about); education,
+     courses, languages, skills and the book from the CVs in tools/cv/. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pnnph — about mockup</title>
+<link rel="stylesheet" href="../shared/site.css">
+<style>
+.ab-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: 9rem 4rem; }
+.ab-hero .lead { margin-top: 1.6rem; }
+.ab-hero p.para { color: var(--text-muted); margin: 1rem 0 0; max-width: 34rem; }
+.ab-photo { aspect-ratio: 1; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); overflow: hidden; position: relative; }
+.ab-photo img { width: 100%; height: 100%; object-fit: contain; }
+.ab-photo .mono { position: absolute; bottom: 12px; inset-inline-start: 14px; }
+.edu { list-style: none; margin: 0; padding: 0; }
+.edu li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.edu li:first-child { padding-top: 0; }
+.edu b { font-weight: 700; }
+.edu .where { color: var(--text-muted); grid-column: 1; }
+.edu .when { grid-row: 1 / span 2; grid-column: 2; font: 12px/1.9 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+:root[lang="fa"] .edu .when { font-family: var(--font-body); font-size: 14px; }
+.skills { display: grid; gap: 1.2rem; }
+.skills .mono { display: block; margin-bottom: .4rem; }
+.skills .tags { margin: 0; }
+.draft { display: inline-block; margin-top: 1rem; font-size: 13px; color: var(--tertiary); }
+.langs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+.langs div { padding: 1.2rem; border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.langs b { display: block; font: 700 1.6rem/1.2 var(--font-display); margin-top: .3rem; }
+.book { padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.book p { margin: .6rem 0 0; font: 700 clamp(1.3rem, 1.1rem + .8vw, 1.7rem)/1.45 var(--font-display); }
+:root[lang="fa"] .book p { line-height: 1.8; }
+.book span { color: var(--text-muted); display: block; margin-top: .6rem; }
+@media (max-width: 860px) {
+  .ab-hero { grid-template-columns: 1fr; padding-top: 8.5rem; }
+  .langs { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main></main>
+<script src="../shared/content.js"></script>
+<script>
+// Facts from the CVs (tools/cv/en.html, fa.html), mockup only.
+const CV = {
+  en: {
+    title: "About.", sub: "Two halves, one standard.", photoNote: "Tehran · 2026",
+    eduH: "Education", coursesH: "Courses", skillsH: "Skills", langsH: "Languages", interestsH: "Interests", bookH: "In progress",
+    draft: "Draft: check these against reality before publishing.",
+    edu: [
+      ["PhD, Psychology (in progress)", "Islamic Azad University, Tehran North", "2021 – now"],
+      ["MA, Counselling", "Islamic Azad University, Tehran North", "2021 – now"],
+      ["MSc, Artificial Intelligence", "Ferdowsi University of Mashhad", "2013 – 2016"],
+      ["BSc, Computer Programming", "Yazd Technical and Engineering University", "2009 – 2012"],
+    ],
+    courses: [["Trauma therapy", "2022 – now"], ["Transactional analysis", "2023 – 2026"], ["Narrative therapy", "2023 – 2024"], ["Abstract painting", "2024 – 2025"], ["Advanced web development", "2020 – 2023"], ["Android development", "2022"], ["Advanced digital design", "2019"]],
+    skills: [["Design", ["UI/UX", "Brand identity", "Motion", "Illustration"]], ["Mobile", ["Kotlin", "Jetpack Compose", "Android", "3D / SceneView"]], ["Web", ["HTML & CSS", "JavaScript", "React", "Next.js"]], ["Psychology", ["Trauma therapy", "Narrative practice", "Transactional analysis", "Clinical psychology"]]],
+    langs: [["Persian", "Native"], ["English", "C1"], ["French", "A2"]],
+    book: "The effect of art therapy on trauma, through narrative practice.", bookNote: "A book, and a series of articles on the same subject.",
+  },
+  fa: {
+    title: "درباره.", sub: "دو نیمه، یک معیار.", photoNote: "تهران · ۱۴۰۵",
+    eduH: "تحصیلات", coursesH: "دوره‌ها", skillsH: "مهارت‌ها", langsH: "زبان‌ها", interestsH: "علایق", bookH: "در دست نگارش",
+    draft: "پیش‌نویس: قبل از انتشار با واقعیت تطبیق داده شود.",
+    edu: [
+      ["دکتری روان‌شناسی (در حال تحصیل)", "دانشگاه آزاد، تهران شمال", "۱۴۰۰ — اکنون"],
+      ["کارشناسی ارشد مشاوره", "دانشگاه آزاد، تهران شمال", "۱۴۰۰ — اکنون"],
+      ["کارشناسی ارشد هوش مصنوعی", "دانشگاه فردوسی مشهد", "۱۳۹۲ — ۱۳۹۵"],
+      ["کارشناسی برنامه‌نویسی کامپیوتر", "دانشگاه فنی و مهندسی یزد", "۱۳۸۸ — ۱۳۹۱"],
+    ],
+    courses: [["تروما درمانی", "۱۴۰۱ — اکنون"], ["تحلیل رفتار متقابل", "۱۴۰۲ — ۱۴۰۵"], ["روایت‌درمانی", "۱۴۰۲ — ۱۴۰۳"], ["نقاشی انتزاعی", "۱۴۰۳ — ۱۴۰۴"], ["برنامه‌نویسی وب پیشرفته", "۱۳۹۹ — ۱۴۰۲"], ["برنامه‌نویسی اندروید", "۱۴۰۱"], ["طراحی دیجیتال پیشرفته", "۱۳۹۸"]],
+    skills: [["طراحی", ["رابط و تجربهٔ کاربری", "هویت بصری", "انیمیشن", "تصویرسازی"]], ["موبایل", ["Kotlin", "Jetpack Compose", "اندروید", "سه‌بعدی / SceneView"]], ["وب", ["HTML و CSS", "JavaScript", "React", "Next.js"]], ["روان‌شناسی", ["تروما درمانی", "روایت‌درمانی", "تحلیل رفتار متقابل", "روان‌شناسی بالینی"]]],
+    langs: [["فارسی", "زبان مادری"], ["انگلیسی", "C1"], ["فرانسه", "A2"]],
+    book: "اثر هنردرمانی بر تروما، به واسطهٔ روایت‌درمانی.", bookNote: "یک کتاب، به‌همراه مجموعه مقالاتی در همین زمینه.",
+  },
+};
+
+window.PAGE = {
+  tab: "story",
+  caption: { en: "Two degrees for the mind, two for the machine, and coffees nobody counted.", fa: "دو مدرک برای ذهن، دو مدرک برای ماشین، و قهوه‌هایی که کسی نشمرد." },
+  marks: { en: { top: "About", edu: "Education", courses: "Courses", skills: "Skills", langs: "Languages", interests: "Interests", book: "Writing" },
+           fa: { top: "درباره", edu: "تحصیلات", courses: "دوره‌ها", skills: "مهارت‌ها", langs: "زبان‌ها", interests: "علایق", book: "نوشتن" } },
+  render: lang => {
+    const C = window.CONTENT[lang].about, L = CV[lang];
+    const num = n => new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en", { minimumIntegerDigits: 2 }).format(n);
+    let n = 0;
+    const sec = (mark, title, body) => `<section class="pj-row rv" data-mark="${mark}"><div class="pj-label"><span class="mono">${num(++n)}</span><h2>${title}</h2></div><div class="pj-body">${body}</div></section>`;
+    return `<div class="wrap">
+      <section class="ab-hero" data-mark="top">
+        <div>
+          <h1 class="h2 big"><span>${L.title}</span><span class="mute">${L.sub}</span></h1>
+          <p class="lead">${C.lead}</p>
+          ${C.paragraphs.map(p => `<p class="para">${p}</p>`).join("")}
+        </div>
+        <figure class="ab-photo" style="margin:0"><img src="../../public/assets/photo/peiman-colour.webp" alt=""><span class="mono">${L.photoNote}</span></figure>
+      </section>
+      ${sec("edu", L.eduH, `<ul class="edu">${L.edu.map(([d, w, y]) => `<li><b>${d}</b><span class="where">${w}</span><span class="when">${y}</span></li>`).join("")}</ul>`)}
+      ${sec("courses", L.coursesH, `<ul class="stores">${L.courses.map(([c, y]) => `<li><span>${c}</span><span class="pending">${y}</span></li>`).join("")}</ul>`)}
+      ${sec("skills", L.skillsH, `<div class="skills">${L.skills.map(([g, items]) => `<div><span class="mono">${g}</span><div class="tags">${items.map(i => `<span>${i}</span>`).join("")}</div></div>`).join("")}</div><span class="draft">${L.draft}</span>`)}
+      ${sec("langs", L.langsH, `<div class="langs">${L.langs.map(([l, v]) => `<div><span class="mono">${l}</span><b>${v}</b></div>`).join("")}</div>`)}
+      ${sec("interests", L.interestsH, `<div class="tags big">${C.interests.items.map(i => `<span>${i}</span>`).join("")}</div>`)}
+      ${sec("book", L.bookH, `<div class="book"><span class="mono">${lang === "fa" ? "کتاب" : "Book"}</span><p>${L.book}</p><span>${L.bookNote}</span></div>`)}
+    </div>`;
+  },
+};
+</script>
+<script src="../shared/site.js"></script>
+</body>
+</html>

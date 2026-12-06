@@ -71,10 +71,11 @@ export async function openChrome({ port = 9335 } = {}) {
     eval: async expression =>
       (await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value,
 
-    async png({ full = false } = {}) {
+    /** jpeg: true برای کارت پیش‌نمایش لینک — حجم کمتر، و همان چیزی که پیام‌رسان‌ها می‌خواهند. */
+    async png({ full = false, jpeg = false } = {}) {
       const clip = full ? await page.contentClip() : undefined;
       const r = await send("Page.captureScreenshot", {
-        format: "png", fromSurface: true, captureBeyondViewport: full,
+        ...(jpeg ? { format: "jpeg", quality: 88 } : { format: "png" }), fromSurface: true, captureBeyondViewport: full,
         ...(clip ? { clip } : {}),
       });
       return Buffer.from(r.data, "base64");
