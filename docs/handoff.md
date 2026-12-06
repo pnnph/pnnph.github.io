@@ -62,7 +62,7 @@ publishes by pressing `Push origin` in GitHub Desktop.
 
 **Stores:** both are live and both serve 1.0.2 (checked 2026-11-10; see §4). The Maqzino web version 1.0.1 is live at `/app/`.
 
-**Redesign (2026-12-07, branch `redesign`, not merged yet).** The whole site was restyled after
+**Redesign (2026-12-07, merged into `main` the same day).** The whole site was restyled after
 pouria.design on the pnnph identity: a rounded "sheet" in a quiet margin, hairline guides with a dot
 at every crossing, a ruler in the gutter that follows the scroll, a nav card with one dot under the
 current tab and a contact drawer, a bottom bar (lights switch, place, Tehran time), and a per-page
@@ -75,7 +75,7 @@ is the git tag `classic-v1`. The old About section (skills, education, interests
 lists on the home cards are no longer on the home page; their strings are still in the content files.
 
 **Still open:**
-1. **Merge the redesign.** The owner reviews `redesign`, then it is merged into `main` and pushed.
+1. **Publish the redesign.** It is on `main`; it goes live when the owner presses `Push origin`.
 2. **Kind words.** Real quotes go into `ui.quotes` in both content files; the section then appears.
 2. **Other works** besides Maqzino (`docs/site-brief.md`).
 3. **Cafe Bazaar developer profile:** nobody has confirmed that its website field now holds
