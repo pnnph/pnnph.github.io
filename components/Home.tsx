@@ -166,6 +166,9 @@ export function Home({
             <span className="mute">{ui.pathSub}</span>
           </h2>
           <span className={`mono ${styles.pathNote}`}>{ui.pathNote}</span>
+          <a className={`more ${styles.more}`} href="about/">
+            {ui.aboutPage.more} <span className="arrow">→</span>
+          </a>
         </Reveal>
         <Reveal>
           <ol className={styles.timeline}>

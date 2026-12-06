@@ -71,8 +71,10 @@ page is hello, selected work, the path, why both halves, kind words (hidden whil
 empty) and notes; product pages share `components/ProjectPage.tsx`. Every new string is under
 `ui` in `content/en.ts` and `content/fa.ts`; the phone number is in `content/site.ts`. The
 mockups approved before each step are in `mockups/` (not published). The site before the redesign
-is the git tag `classic-v1`. The old About section (skills, education, interests) and the store
-lists on the home cards are no longer on the home page; their strings are still in the content files.
+is the git tag `classic-v1`. The store lists on the home cards are gone (they live on the product pages). Since 2026-12-07 an
+About page at `/about/` and `/fa/about/` (the Story tab) carries the story, education, courses,
+skills, languages, interests and the book; its facts are under `ui.aboutPage` and follow the CVs.
+Link cards (`tools/og/build.mjs`) and both CVs are in the new look; phone everywhere is +44 7402 004415.
 
 **Still open:**
 1. **Publish the redesign.** It is on `main`; it goes live when the owner presses `Push origin`.

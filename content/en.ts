@@ -267,6 +267,7 @@ export const en = {
       maqzino: "21 regions, 38 structures, 112 coffees. The breakdown was explode mode.",
       bamboo: "Built for the stormy days. Tested on mine, mostly on decaf.",
       notes: "Written with cold coffee and a warm head.",
+      about: "Two degrees for the mind, two for the machine, and coffees nobody counted.",
       notFound: "This page had a mental breakdown. It's in therapy now.",
     },
     /** Names the ruler shows beside its cursor. */
@@ -274,6 +275,7 @@ export const en = {
       hello: "Hello", work: "Work", path: "Path", why: "Why", words: "Words", notes: "Notes", talk: "Talk",
       top: "Top", video: "Video", what: "What", does: "Does", angles: "Angles", screens: "Screens",
       phone: "Phone", computer: "Computer", stack: "Stack", get: "Get it", support: "Support", next: "Next",
+      about: "About", education: "Education", courses: "Courses", skills: "Skills", languages: "Languages", interests: "Interests", writing: "Writing",
       list: "All notes", start: "Start",
     },
 
@@ -349,6 +351,48 @@ export const en = {
     cvShort: "CV (PDF)",
     outro: "Read this far? Let's talk.",
 
+    /** The About page. Facts kept in step with the CVs in tools/cv/. */
+    aboutPage: {
+      title: "About.",
+      sub: "Two halves, one standard.",
+      photoNote: "Tehran · 2026",
+      more: "More about me",
+      educationHeading: "Education",
+      education: [
+        { degree: "PhD, Psychology (in progress)", place: "Islamic Azad University, Tehran North", years: "2021 – now" },
+        { degree: "MA, Counselling", place: "Islamic Azad University, Tehran North", years: "2021 – now" },
+        { degree: "MSc, Artificial Intelligence", place: "Ferdowsi University of Mashhad", years: "2013 – 2016" },
+        { degree: "BSc, Computer Programming", place: "Yazd Technical and Engineering University", years: "2009 – 2012" },
+      ],
+      coursesHeading: "Courses",
+      courses: [
+        { name: "Trauma therapy", years: "2022 – now" },
+        { name: "Transactional analysis", years: "2023 – 2026" },
+        { name: "Narrative therapy", years: "2023 – 2024" },
+        { name: "Abstract painting", years: "2024 – 2025" },
+        { name: "Advanced web development", years: "2020 – 2023" },
+        { name: "Android development", years: "2022" },
+        { name: "Advanced digital design", years: "2019" },
+      ],
+      skillsHeading: "Skills",
+      skills: [
+        { title: "Design", items: ["UI/UX", "Brand identity", "Motion", "Illustration"] },
+        { title: "Mobile", items: ["Kotlin", "Jetpack Compose", "Android", "3D / SceneView"] },
+        { title: "Web", items: ["HTML & CSS", "JavaScript", "React", "Next.js"] },
+        { title: "Psychology", items: ["Trauma therapy", "Narrative practice", "Transactional analysis", "Clinical psychology"] },
+      ],
+      languagesHeading: "Languages",
+      languages: [
+        { name: "Persian", level: "Native" },
+        { name: "English", level: "C1" },
+        { name: "French", level: "A2" },
+      ],
+      interestsHeading: "Interests",
+      bookHeading: "In progress",
+      bookLabel: "Book",
+      book: "The effect of art therapy on trauma, through narrative practice.",
+      bookNote: "A book, and a series of articles on the same subject.",
+    },
     project: {
       role: "Role",
       platform: "Platform",

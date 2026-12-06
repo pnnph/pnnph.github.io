@@ -11,6 +11,7 @@ import type { Language } from "@/content/site";
 /** آدرس همان صفحه در زبان دیگر. */
 const paths = {
   home: { en: "/", fa: "/fa/" },
+  about: { en: "/about/", fa: "/fa/about/" },
   maqzino: { en: "/maqzino/", fa: "/fa/maqzino/" },
   bamboo: { en: "/bamboo/", fa: "/fa/bamboo/" },
   blog: { en: "/blog/", fa: "/fa/blog/" },

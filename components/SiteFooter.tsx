@@ -28,7 +28,7 @@ export function SiteFooter({
               <a href={`${home}#work`}>{ui.tabs.work}</a>
             </li>
             <li>
-              <a href={`${home}#story`}>{ui.tabs.story}</a>
+              <a href={`${home}about/`}>{ui.tabs.story}</a>
             </li>
             <li>
               <a href={blogHref}>{ui.tabs.notes}</a>

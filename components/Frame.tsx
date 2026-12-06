@@ -110,7 +110,7 @@ export function Frame({
   const tabs: { id: Tab; href: string }[] = [
     { id: "home", href: `${home}#top` },
     { id: "work", href: `${home}#work` },
-    { id: "story", href: `${home}#story` },
+    { id: "story", href: `${home}about/` },
     { id: "notes", href: blogHref },
   ];
   const percent = `${progress * 100}%`;
