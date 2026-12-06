@@ -1,15 +1,11 @@
-// صفحهٔ اصلی فارسی — آدرس /fa/
+// صفحهٔ اصلی — آدرس /fa/
+import type { Metadata } from "next";
 import { fa } from "@/content/fa";
 import { site } from "@/content/site";
-import { Background } from "@/components/Background";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Works } from "@/components/Works";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { Frame } from "@/components/Frame";
+import { Home } from "@/components/Home";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
@@ -23,18 +19,20 @@ export default function HomePersian() {
   return (
     <>
       <SmoothScroll />
-      <Background />
       <a className="skip-link" href="#main">
         {fa.nav.skip}
       </a>
-      <Header t={fa} otherLanguageHref="/" blogHref="/fa/blog/" resumeHref={site.resume.fa} />
-      <main id="main">
-        <Hero t={fa} />
-        <About t={fa} />
-        <Works t={fa} maqzinoHref="/fa/maqzino/" bambooHref="/fa/bamboo/" />
-        <Contact t={fa} />
-      </main>
-      <Footer t={fa} />
+      <Frame
+        t={fa}
+        tab="auto"
+        caption={fa.ui.captions.home}
+        home=""
+        blogHref="/fa/blog/"
+        otherLanguageHref="/"
+        resumeHref={site.resume.fa}
+      />
+      <Home t={fa} lang="fa" maqzinoHref="/fa/maqzino/" bambooHref="/fa/bamboo/" blogHref="/fa/blog/" />
+      <SiteFooter t={fa} home="" blogHref="/fa/blog/" resumeHref={site.resume.fa} />
     </>
   );
 }

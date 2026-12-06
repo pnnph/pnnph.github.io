@@ -1,15 +1,11 @@
-// صفحهٔ اصلی انگلیسی — آدرس /
+// صفحهٔ اصلی — آدرس /
+import type { Metadata } from "next";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
-import { Background } from "@/components/Background";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Works } from "@/components/Works";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import { Frame } from "@/components/Frame";
+import { Home } from "@/components/Home";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata: Metadata = pageMeta({
@@ -23,18 +19,20 @@ export default function HomeEnglish() {
   return (
     <>
       <SmoothScroll />
-      <Background />
       <a className="skip-link" href="#main">
         {en.nav.skip}
       </a>
-      <Header t={en} otherLanguageHref="/fa/" blogHref="/blog/" resumeHref={site.resume.en} />
-      <main id="main">
-        <Hero t={en} />
-        <About t={en} />
-        <Works t={en} maqzinoHref="/maqzino/" bambooHref="/bamboo/" />
-        <Contact t={en} />
-      </main>
-      <Footer t={en} />
+      <Frame
+        t={en}
+        tab="auto"
+        caption={en.ui.captions.home}
+        home=""
+        blogHref="/blog/"
+        otherLanguageHref="/fa/"
+        resumeHref={site.resume.en}
+      />
+      <Home t={en} lang="en" maqzinoHref="/maqzino/" bambooHref="/bamboo/" blogHref="/blog/" />
+      <SiteFooter t={en} home="" blogHref="/blog/" resumeHref={site.resume.en} />
     </>
   );
 }

@@ -1,5 +1,8 @@
 # AGENTS.md: working on pnnph.github.io with any AI assistant
 
+Redesign 2026-12: branch `redesign`, old look in tag `classic-v1`. Mockup in `mockups/` and the
+owner's yes before any design change. Persian font is Dastkhat Round; new strings live under `ui`.
+
 Read this first. It is the short brief for Codex, Cursor, Gemini, Copilot, ChatGPT or any other coding
 assistant. The full handoff is `CLAUDE.md` plus `docs/handoff.md` (§0 says where the site stands); publishing,
 for a person, is `docs/publish.md` (Persian). The design system is `.claude/skills/site-design/` — plain

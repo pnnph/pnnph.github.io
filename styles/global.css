@@ -11,11 +11,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /* گرادیان روی html می‌نشیند، نه body.
-     مرورگر رنگِ بوم را از html می‌گیرد؛ وقتی گرادیان روی body بود، کشیدنِ صفحه
-     فراتر از انتها (یا جمع‌شدن نوار آدرس موبایل) زیرش را سفید نشان می‌داد.
-     رنگ پایینِ گرادیان هم به‌عنوان رنگ پشتیبان پشتش نشسته. */
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%) var(--bg-bottom) fixed;
+  /* رنگ بوم روی html است، نه body: مرورگر رنگِ کشیدنِ صفحه فراتر از انتها را از html می‌گیرد.
+     خودِ صفحه رنگ برگه است؛ حاشیهٔ دورش را قاب (Frame) با سایه می‌کشد. */
+  background: var(--sheet);
   min-block-size: 100%;
   /* جلوگیری از پهن‌شدن صفحه. حالا که html اسکرول می‌شود، clip باید اینجا باشد:
      روی موبایل، اگر چیزی یک لحظه از پهنای صفحه بیرون بزند، مرورگر کل صفحه را
@@ -40,7 +38,7 @@ body {
 /* انگلیسی با همین ارتفاع خط، بیش از حد باز به نظر می‌رسد. */
 :root[lang="en"] body,
 [dir="ltr"] body {
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 h1,
@@ -95,7 +93,7 @@ video {
   top: -4rem;
   z-index: 100;
   padding: var(--space-3) var(--space-4);
-  background: var(--surface-raised);
+  background: var(--sheet);
   border-radius: var(--radius-sm);
   transition: top var(--duration-fast) var(--ease-out);
 }
@@ -132,4 +130,167 @@ video {
   .section {
     padding-block: var(--space-24);
   }
+}
+
+/* ── قطعه‌های مشترک قالب | Shared pieces of the redesign ───────────────── */
+
+/* محتوای هر صفحه بین دو خط عمودی قاب می‌نشیند. */
+.content {
+  position: relative;
+  z-index: 1;
+  padding-inline: calc(var(--inset) + var(--gutter) + clamp(12px, 3vw, 48px));
+}
+
+.wrap {
+  max-width: var(--width-page);
+  margin-inline: auto;
+}
+
+/* تیتر دوخطی: خط اول پررنگ، خط دوم کم‌رنگ. */
+.h2 {
+  font: 700 var(--step-3) / 1.04 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.h2 .mute {
+  display: block;
+  color: var(--faint);
+}
+:root[lang="fa"] .h2 {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.mono {
+  font: 11px / 1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+:root[lang="fa"] .mono {
+  letter-spacing: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-transform: none;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  padding-inline: 3px;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* فلش‌ها در صفحهٔ فارسی برمی‌گردند. */
+.arrow {
+  display: inline-block;
+  transition: translate 0.25s var(--ease-out);
+}
+[dir="rtl"] .arrow {
+  scale: -1 1;
+}
+
+/* هر چیزی که کادر دارد، پس‌زمینهٔ خودش را دارد تا خط‌های راهنما از رویش رد نشوند. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tags > li {
+  font: 10.5px / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+  background: var(--sheet);
+}
+:root[lang="fa"] .tags > li {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+.status.soon::before {
+  background: var(--tertiary);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  text-decoration: none;
+  font-size: 14px;
+}
+.chip:hover {
+  border-color: var(--text);
+}
+
+.more {
+  display: inline-flex;
+  gap: 8px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.more:hover {
+  color: var(--primary);
+}
+.more:hover .arrow {
+  translate: 3px 0;
+}
+[dir="rtl"] .more:hover .arrow {
+  translate: -3px 0;
+}
+
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+}
+
+.strip-arrows {
+  display: flex;
+  gap: 6px;
+}
+.strip-arrows button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--sheet);
+  color: inherit;
+  cursor: pointer;
+}
+.strip-arrows button:hover {
+  border-color: var(--text);
 }

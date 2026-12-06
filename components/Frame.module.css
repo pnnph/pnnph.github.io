@@ -1,0 +1,360 @@
+/* The frame: sheet, guides, dots, ruler, bottom bar and nav card. Values in styles/tokens.css. */
+
+/* The sheet is a hole in a huge shadow: the outer margin is the shadow, the page shows through. */
+.sheet {
+  position: fixed;
+  inset: var(--inset);
+  border-radius: var(--sheet-radius);
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: 0 0 0 100vmax var(--outer), 0 0 0 1px var(--line);
+}
+
+/* Guides sit behind the content; anything with a border has its own background and hides them. */
+.guides {
+  position: fixed;
+  inset: var(--inset);
+  pointer-events: none;
+  z-index: 0;
+}
+.v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.start {
+  inset-inline-start: var(--gutter);
+}
+.end {
+  inset-inline-end: var(--gutter);
+}
+.mid {
+  inset-inline-start: 50%;
+  background: none;
+  border-inline-start: 1px dashed var(--line);
+}
+.h {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line);
+}
+.top {
+  top: var(--navline);
+}
+.bottom {
+  bottom: var(--footline);
+}
+
+/* Above the nav line and below the foot line the content scrolls underneath, like a viewport. */
+.band {
+  position: fixed;
+  inset-inline: var(--inset);
+  z-index: 30;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line), var(--line)) var(--gutter) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) calc(100% - var(--gutter)) 0 / 1px 100% no-repeat,
+    var(--sheet);
+}
+.bandTop {
+  top: var(--inset);
+  height: var(--navline);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+}
+.bandBottom {
+  bottom: var(--inset);
+  height: var(--footline);
+  border-radius: 0 0 var(--sheet-radius) var(--sheet-radius);
+}
+
+/* Where two lines cross there is a dot — never a bare crossing. */
+.dots {
+  position: fixed;
+  inset: var(--inset);
+  z-index: 36;
+  pointer-events: none;
+}
+.dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+  translate: -2px -2px;
+}
+[dir="rtl"] .dot {
+  translate: 2px -2px;
+}
+
+/* ── Ruler, in the start gutter against the guide ──────────────────────── */
+.ruler {
+  position: absolute;
+  top: calc(var(--navline) + 28px);
+  bottom: calc(var(--footline) + 28px);
+  inset-inline-end: calc(100% - var(--gutter));
+  width: 60px;
+}
+.tick {
+  position: absolute;
+  inset-inline-end: 0;
+  height: 1px;
+  width: 6px;
+  background: var(--line-strong);
+}
+.major {
+  width: 12px;
+}
+.major::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.num,
+.label {
+  position: absolute;
+  inset-inline-end: 18px;
+  translate: 0 -50%;
+  font: 9px / 1 var(--font-mono);
+  white-space: nowrap;
+}
+.num {
+  color: var(--faint);
+  transition: opacity 0.3s;
+}
+.label {
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+:root[lang="fa"] .label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.cursor {
+  position: absolute;
+  inset-inline-end: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+  translate: 0 -3px;
+}
+
+/* ── Bottom bar ─────────────────────────────────────────────────────────── */
+.bar {
+  position: fixed;
+  inset-inline: var(--inset);
+  bottom: var(--inset);
+  height: var(--footline);
+  z-index: 41;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.lights {
+  position: absolute;
+  inset-inline-start: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.switch {
+  width: 22px;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--text-muted);
+  position: relative;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sheet);
+  transition: inset-inline-start 0.25s var(--ease-out);
+}
+:root[data-theme="dark"] .switch::after {
+  inset-inline-start: 12px;
+}
+.place,
+.clock {
+  position: absolute;
+  font: 10px / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+:root[lang="fa"] .place,
+:root[lang="fa"] .clock {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.place {
+  inset-inline-start: calc(var(--gutter) + 16px);
+}
+.clock {
+  inset-inline-end: calc(var(--gutter) + 16px);
+}
+
+/* ── Nav card ───────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: calc(var(--inset) + 12px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  width: min(540px, calc(100vw - 2 * var(--inset) - 24px));
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) auto;
+  height: calc(var(--navline) - 12px);
+  border-bottom: 1px solid var(--line);
+}
+.tabs > a,
+.tabs > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tabs > a:hover,
+.tabs > button:hover {
+  color: var(--text);
+}
+/* One dot under where you are; while the drawer is open, the dot moves to Contact. */
+.tabs > a::after,
+.tabs > button::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  scale: 0;
+  transition: scale 0.3s var(--ease-out);
+}
+.tabs > .on {
+  color: var(--text);
+  font-weight: 600;
+}
+.tabs > .on::after {
+  scale: 1;
+}
+.tabs > .lang {
+  border-inline-start: 1px solid var(--line);
+  padding-inline: 14px;
+  font: 11px / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.tabs > .lang::after {
+  display: none;
+}
+
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+.drawer > div {
+  overflow: hidden;
+}
+.open .drawer {
+  grid-template-rows: 1fr;
+}
+.contact {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 16px 16px 18px;
+  font-size: 14px;
+  text-align: center;
+}
+.contact a {
+  text-decoration: none;
+}
+.contact a:hover {
+  color: var(--primary);
+}
+.social {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.quip {
+  color: var(--text-muted);
+}
+.cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.caption {
+  margin: 0;
+  max-width: none;
+  padding: 9px 14px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--text-muted);
+}
+.open .caption {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1100px) {
+  .place {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .ruler,
+  .mid {
+    display: none;
+  }
+  .tabs > a,
+  .tabs > button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}

@@ -6,6 +6,9 @@ first featured work is **Maqzino (مغزینو)**, an interactive 3D brain atlas
 `AGENTS.md` is the short, tool-neutral brief of this file for other AI assistants; keep the two
 in step.
 
+**The site was redesigned in 2026-12** (branch `redesign`; the old look is the tag `classic-v1`).
+Show a mockup in `mockups/` and get a yes before changing any page's design.
+
 **Read `docs/handoff.md` before doing anything.** Its §0 says where the site stands now
 and what is still open; the rest carries everything decided in the Maqzino project: the
 brand system, app facts and store status. The site is built and has been live at

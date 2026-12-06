@@ -9,7 +9,5 @@ export const BAMBOO_PHONE = Array.from({ length: 10 }, (_, i) => `/assets/bamboo
 /** وب، ۱۶۰۰×۸۳۰. */
 export const BAMBOO_WEB = Array.from({ length: 6 }, (_, i) => `/assets/bamboo/web/bamboo-web-${pad(i)}.webp`);
 
-/** چهار عکسی که در قاب گوشی کارت صفحهٔ اصلی می‌چرخند: امروز، مهارت‌ها، آرامش، پناهگاه. */
-export const BAMBOO_PHONE_CYCLE = [BAMBOO_PHONE[1], BAMBOO_PHONE[2], BAMBOO_PHONE[3], BAMBOO_PHONE[6]];
 
 export const DELPHI_SHOT = "/assets/delphi/delphi-tools.webp";

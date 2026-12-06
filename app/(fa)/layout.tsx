@@ -1,6 +1,6 @@
 // چیدمان ریشهٔ نسخهٔ فارسی — راست‌به‌چپ.
 import { fa } from "@/content/fa";
-import { themeScript } from "@/components/ThemeToggle";
+import { themeScript } from "@/lib/theme";
 import "@/styles/global.css";
 
 export default function PersianLayout({ children }: { children: React.ReactNode }) {

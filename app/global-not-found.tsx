@@ -6,8 +6,9 @@
 import type { Metadata } from "next";
 import { en } from "@/content/en";
 import { fa } from "@/content/fa";
-import { Background } from "@/components/Background";
-import { themeScript } from "@/components/ThemeToggle";
+import { site } from "@/content/site";
+import { Frame } from "@/components/Frame";
+import { themeScript } from "@/lib/theme";
 import styles from "@/components/NotFound.module.css";
 import "@/styles/global.css";
 
@@ -23,17 +24,26 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Background />
-        <main className={`page ${styles.wrap}`}>
-          <p className={styles.code}>404</p>
-          <h1 className={styles.heading}>{en.notFound.heading}</h1>
-          <p className={styles.text}>{en.notFound.text}</p>
-
+        <Frame
+          t={en}
+          tab="none"
+          caption={en.ui.captions.notFound}
+          home="/"
+          blogHref="/blog/"
+          otherLanguageHref="/fa/"
+          resumeHref={site.resume.en}
+        />
+        <main className={`content ${styles.wrap}`} data-ruler="404">
+          <p className="mono">404</p>
+          <h1 className="h2">
+            {en.notFound.heading}
+            <span className="mute">{en.notFound.text}</span>
+          </h1>
           <div className={styles.actions}>
-            <a href="/" className={styles.button}>
+            <a href="/" className="chip">
               {en.notFound.home}
             </a>
-            <a href="/fa/" className={styles.secondary} lang="fa" dir="rtl">
+            <a href="/fa/" className="chip" lang="fa" dir="rtl">
               {fa.notFound.home}
             </a>
           </div>

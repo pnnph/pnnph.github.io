@@ -62,9 +62,21 @@ publishes by pressing `Push origin` in GitHub Desktop.
 
 **Stores:** both are live and both serve 1.0.2 (checked 2026-11-10; see §4). The Maqzino web version 1.0.1 is live at `/app/`.
 
+**Redesign (2026-12-07, branch `redesign`, not merged yet).** The whole site was restyled after
+pouria.design on the pnnph identity: a rounded "sheet" in a quiet margin, hairline guides with a dot
+at every crossing, a ruler in the gutter that follows the scroll, a nav card with one dot under the
+current tab and a contact drawer, a bottom bar (lights switch, place, Tehran time), and a per-page
+coffee/mental-breakdown line under the nav. Persian font: Dastkhat Round (OFL, dastyar-io). The home
+page is hello, selected work, the path, why both halves, kind words (hidden while `ui.quotes` is
+empty) and notes; product pages share `components/ProjectPage.tsx`. Every new string is under
+`ui` in `content/en.ts` and `content/fa.ts`; the phone number is in `content/site.ts`. The
+mockups approved before each step are in `mockups/` (not published). The site before the redesign
+is the git tag `classic-v1`. The old About section (skills, education, interests) and the store
+lists on the home cards are no longer on the home page; their strings are still in the content files.
+
 **Still open:**
-1. **Skills list.** `content/en.ts` still marks the skills under "My story" as a draft for the
-   owner to check against reality.
+1. **Merge the redesign.** The owner reviews `redesign`, then it is merged into `main` and pushed.
+2. **Kind words.** Real quotes go into `ui.quotes` in both content files; the section then appears.
 2. **Other works** besides Maqzino (`docs/site-brief.md`).
 3. **Cafe Bazaar developer profile:** nobody has confirmed that its website field now holds
    the site URL.

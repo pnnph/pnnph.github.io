@@ -253,6 +253,113 @@ export const en = {
     rights: "Peiman Asgari",
     note: "Built by hand.",
   },
+
+  /* ── Redesign (2026-12): the frame around every page, and the new sections ── */
+  ui: {
+    lights: "Lights on·off",
+    place: "Tehran, Iran · 35.69°N 51.39°E",
+    timeZone: "IRST",
+    tabs: { home: "Home", work: "Work", story: "Story", notes: "Notes", contact: "Contact" },
+    drawer: { quip: "Coffee invitations also accepted.", cv: "Take me with you (PDF)", tel: "tel:" },
+    /** The line under the nav, one per page. */
+    captions: {
+      home: "This site took 214 coffees and one mental breakdown. Luckily, I know a therapist.",
+      maqzino: "21 regions, 38 structures, 112 coffees. The breakdown was explode mode.",
+      bamboo: "Built for the stormy days. Tested on mine, mostly on decaf.",
+      notes: "Written with cold coffee and a warm head.",
+      notFound: "This page had a mental breakdown. It's in therapy now.",
+    },
+    /** Names the ruler shows beside its cursor. */
+    marks: {
+      hello: "Hello", work: "Work", path: "Path", why: "Why", words: "Words", notes: "Notes", talk: "Talk",
+      top: "Top", video: "Video", what: "What", does: "Does", angles: "Angles", screens: "Screens",
+      phone: "Phone", computer: "Computer", stack: "Stack", get: "Get it", support: "Support", next: "Next",
+      list: "All notes", start: "Start",
+    },
+
+    hello: "Hi, I'm Peiman.",
+    role: "Psychologist, designer, web & mobile developer.",
+    /** Words in [brackets] get the highlighter. */
+    intro: [
+      "A trauma therapist who builds things. I design and build apps for self-knowledge and mental health, held to two standards at once: ",
+      ["scientifically right"],
+      ", and ",
+      ["gentle to use"],
+      ".",
+    ] as (string | [string])[],
+    scroll: "Scroll",
+
+    worksHeading: "Selected work.",
+    worksSub: "Made by a psychologist who codes.",
+    delphi: {
+      kicker: "Delphi Digital · the platform",
+      title: "One home for every tool I make for the mind.",
+      text: "The digital arm of the Delphi psychology clinic. Every product stands as a pillar of its own — made by psychologists, privacy first, no trackers and no ads.",
+      status: "Founder and lead developer · 2026 – now",
+      tags: ["Platform", "Brand system", "Mental health"],
+    },
+    maqzino: {
+      kicker: "Maqzino · Android & web",
+      title: "A 3D brain you can take apart with one finger.",
+      text: "An interactive atlas of the human brain: 21 regions and 38 tappable structures, each read from four scientific angles. Fully offline, no ads, nothing leaves the phone.",
+      status: "Live on Cafe Bazaar, Myket and the web",
+      tags: ["Kotlin", "Jetpack Compose", "SceneView", "RTL"],
+      more: "The Maqzino story",
+    },
+    bamboo: {
+      kicker: "Bamboo · web & Android",
+      title: "Life skills and peace of mind, one step a day.",
+      text: "Short daily lessons, calm exercises, and a free offline safety layer for the stormy days. What you write is encrypted on your own phone.",
+      status: "On Cafe Bazaar and the web · official launch soon",
+      tags: ["React", "TypeScript", "PWA", "Capacitor"],
+    },
+
+    pathHeading: "The path.",
+    pathSub: "From Yazd to Tehran.",
+    pathNote: "2010 → now · design, code, then the mind",
+    path: [
+      { years: "2026 – now", role: "Founder and lead developer", org: "Delphi Digital", text: "The Delphi clinic's digital arm: apps for mental health, starting with Bamboo." },
+      { years: "2026 – now", role: "Trauma therapist, under supervision", org: "Clinical practice", text: "Working with trauma, drawing on narrative practice and art therapy." },
+      { years: "2023 – now", role: "Independent designer and developer", org: "Freelance", text: "Maqzino end to end, plus brand identity and interfaces for independent projects." },
+      { years: "2016 – 2023", role: "Head of digital and sales", org: "Karoon Madan", text: "From building the company website in Isfahan to running its digital presence in Tehran." },
+      { years: "2012 – 2016", role: "Design manager", org: "Bazargani Printing & Publishing", text: "Led graphic design and print preparation in Mashhad." },
+      { years: "2010", role: "Front-end designer and developer", org: "National Culture Network, Yazd", text: "The first professional role." },
+    ],
+
+    whyHeading: "Why both halves",
+    why: "Therapy taught me to notice what people actually feel, not what a product claims they feel. Code lets me turn that into something they can hold. Everything I make has to be scientifically right and gentle to use — at the same time.",
+
+    /** Kind words from colleagues and clients. The section stays hidden while this is empty. */
+    wordsHeading: "Kind words.",
+    wordsSub: "What people say when I'm not in the room.",
+    readFull: "Read full",
+    quotes: [] as { text: string; name: string; role: string; href?: string }[],
+    previous: "Previous",
+    next: "Next",
+
+    notesSub: "Thinking out loud, now and then.",
+    backToNotes: "Back to all notes",
+
+    footLine: "A psychologist who builds things — calm on purpose.",
+    nowHeading: "Now",
+    now: "Building: Bamboo's official launch",
+    reachHeading: "Get in touch. Worst case, we'll have a coffee.",
+    reachText: "Email is fastest. I read every one.",
+    call: "Call",
+    cvShort: "CV (PDF)",
+    outro: "Read this far? Let's talk.",
+
+    project: {
+      role: "Role",
+      platform: "Platform",
+      status: "Status",
+      stack: "Built with",
+      next: "Next project",
+      drag: "Drag or use the arrows",
+      maqzino: { platform: "Android · web", status: "Live" },
+      bamboo: { platform: "Web · Android · Delphi Digital", status: "Live · launch soon" },
+    },
+  },
 };
 
 /** شکل محتوا. فارسی هم باید دقیقاً همین کلیدها را داشته باشد، وگرنه build خطا می‌دهد. */

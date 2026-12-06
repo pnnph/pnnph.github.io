@@ -6,15 +6,16 @@
 // در صفحهٔ فارسی، fa-IR هم تاریخ را شمسی می‌کند و هم ارقام را فارسی — همان
 // قاعده‌ای که در بقیهٔ سایت هست: ارقام هر صفحه به زبان همان صفحه.
 
-/** «۳۱ شهریور ۱۴۰۵» در فارسی، «21 September 2026» در انگلیسی. */
-export function formatDate(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(`${iso}T12:00:00Z`));
+/** «۳۱ شهریور ۱۴۰۵» در فارسی، «21 September 2026» در انگلیسی.
+ *  short: فقط ماه و سال — «شهریور ۱۴۰۵»، «Sept 2026» — برای ستون تاریخ فهرست‌ها. */
+export function formatDate(iso: string, locale: string, length: "long" | "short" = "long"): string {
+  return new Intl.DateTimeFormat(
+    locale,
+    length === "long" ? { year: "numeric", month: "long", day: "numeric" } : { year: "numeric", month: "short" },
+  ).format(new Date(`${iso}T12:00:00Z`));
 }
 
-export function formatNumber(n: number, locale: string): string {
-  return new Intl.NumberFormat(locale).format(n);
+/** digits: کمترین تعداد رقم — ۲ یعنی «۰۱»، «01». */
+export function formatNumber(n: number, locale: string, digits = 1): string {
+  return new Intl.NumberFormat(locale, { minimumIntegerDigits: digits }).format(n);
 }

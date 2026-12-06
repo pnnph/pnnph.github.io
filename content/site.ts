@@ -23,6 +23,9 @@ export const site = {
 
   email: "peimanasgari@gmail.com",
 
+  /** تلفن، همان‌طور که روی صفحه نوشته می‌شود و همان‌طور که شماره گرفته می‌شود. */
+  phone: { display: "+44 7402 004415", tel: "+447402004415" },
+
   social: {
     instagram: "https://www.instagram.com/pey.ink/",
     linkedin: "https://www.linkedin.com/in/peyman-asgari-161627312",

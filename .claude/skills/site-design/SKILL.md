@@ -5,6 +5,16 @@ description: The design system for Peiman Asgari's portfolio site (pnnph) — co
 
 # The pnnph site design system
 
+> **Redesign 2026-12 — read this first.** The site now follows pouria.design's structure on the
+> pnnph identity, and several rules below are superseded: there is no glass, no gradient button and
+> no drifting blobs any more. What holds now: a rounded sheet (`--sheet`) in a quiet outer margin
+> (`--outer`), hairline guides (`--line`) with a dot (`--dot`) wherever two lines cross; anything
+> with a border gets its own background so guides never cross it; colour only on links, dots and
+> the highlighter (`--mark`); Bluu Next headings and DM Sans in English, **Dastkhat Round** for all
+> Persian (`--font-fa`). Light is still the default and dark still comes only from the switch.
+> The frame lives in `components/Frame.tsx`; sections the ruler names carry `data-ruler`.
+> Mockups go in `mockups/` and need the owner's yes before any page changes.
+
 This site belongs to **Peiman Asgari (پیمان عسگری)** — psychologist and trauma therapist,
 designer, web and mobile developer. Its first featured work is **Maqzino (مغزینو)**, an
 interactive 3D brain atlas for Android, and the site's visual language grew out of that app:

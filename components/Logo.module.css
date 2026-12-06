@@ -1,8 +1,0 @@
-.mark {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  background: currentColor;
-  -webkit-mask: url("/assets/brand/pnnph-mark.png") center / contain no-repeat;
-  mask: url("/assets/brand/pnnph-mark.png") center / contain no-repeat;
-}

@@ -1,10 +1,11 @@
 "use client";
 
-// گالری اسکرین‌شات‌ها با نمای بزرگ.
+// گالری اسکرین‌شات‌ها: یک نوار افقی که با کشیدن یا فلش‌ها جابه‌جا می‌شود، و نمای بزرگ.
 //
 // نمای بزرگ با کیبورد هم کار می‌کند: Escape می‌بندد، کلیدهای جهت عکس بعدی و قبلی
 // را می‌آورند، و فوکوس بعد از بستن به همان تصویری برمی‌گردد که باز شده بود.
 import { useEffect, useRef, useState } from "react";
+import { StripArrows } from "./Motion";
 import styles from "./Gallery.module.css";
 
 const SHOT_COUNT = 10;
@@ -14,6 +15,8 @@ const SHOTS = Array.from(
 );
 
 export function Gallery({
+  id,
+  hint,
   captions,
   labels,
   shots = SHOTS,
@@ -21,13 +24,17 @@ export function Gallery({
   height = 2000,
   wide = false,
 }: {
+  /** شناسهٔ نوار، برای دکمه‌های فلش. در هر صفحه یکتا. */
+  id: string;
+  /** «بکشید یا از فلش‌ها استفاده کنید» */
+  hint: string;
   captions: readonly string[];
   labels: { close: string; previous: string; next: string };
   /** پیش‌فرض، عکس‌های مغزینو. */
   shots?: readonly string[];
   width?: number;
   height?: number;
-  /** عکس‌های افقی نسخهٔ وب: ستون‌های پهن‌تر و نمای بزرگ پهن‌تر. */
+  /** عکس‌های افقی نسخهٔ وب: قاب مرورگر به‌جای قاب گوشی، و نمای بزرگ پهن‌تر. */
   wide?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -68,7 +75,11 @@ export function Gallery({
 
   return (
     <>
-      <ul className={wide ? `${styles.grid} ${styles.wide}` : styles.grid}>
+      <div className={styles.head}>
+        <span className="mono">{hint}</span>
+        <StripArrows target={id} previous={labels.previous} next={labels.next} />
+      </div>
+      <ul id={id} className={wide ? `${styles.strip} ${styles.wide}` : styles.strip}>
         {shots.map((src, i) => (
           <li key={src}>
             <button
@@ -76,7 +87,7 @@ export function Gallery({
                 triggers.current[i] = el;
               }}
               type="button"
-              className={styles.thumb}
+              className={wide ? `${styles.thumb} ${styles.browser}` : `${styles.thumb} ${styles.phone}`}
               onClick={() => setOpen(i)}
             >
               <img src={src} alt={captions[i]} width={width} height={height} loading="lazy" />
