@@ -47,12 +47,12 @@
 
 /* قاب گوشی: همان .phone-frame سراسری (styles/global.css). */
 .phone.thumb {
-  padding: 3.2%;
+  padding: 0;
   overflow: visible;
   cursor: zoom-in;
 }
 .phone img {
-  block-size: 100%;
+  block-size: 96.8%;
 }
 
 /* قاب مرورگر: یک نوار باریک بالا با سه نقطه. */
