@@ -13,7 +13,8 @@
   padding: 6px 2px 10px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 180px;
+  grid-auto-columns: 170px;
+  padding-inline: 4px;
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -44,17 +45,14 @@
   display: block;
 }
 
-/* قاب گوشی: همان بدنهٔ کارت‌های صفحهٔ اصلی. */
-.phone {
-  aspect-ratio: 9 / 19.5;
-  border-radius: 12% / 5.6%;
-  padding: 2.2%;
-  background: linear-gradient(160deg, var(--phone-body-from), var(--phone-body-to));
+/* قاب گوشی: همان .phone-frame سراسری (styles/global.css). */
+.phone.thumb {
+  padding: 3.2%;
+  overflow: visible;
+  cursor: zoom-in;
 }
 .phone img {
   block-size: 100%;
-  object-fit: cover;
-  border-radius: 10% / 4.6%;
 }
 
 /* قاب مرورگر: یک نوار باریک بالا با سه نقطه. */

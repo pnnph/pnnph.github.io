@@ -358,3 +358,82 @@
     padding-inline: 4px;
   }
 }
+
+.topLang {
+  display: none;
+}
+
+/* ── Phones: like the reference — the nav card moves under the sheet, the lights switch and the
+   language link sit at the top of the sheet, the guides move inward and the content runs across them. */
+@media (max-width: 860px) {
+  .sheet,
+  .guides {
+    bottom: calc(var(--inset) + var(--nav-height, 110px) + 8px);
+  }
+  .h,
+  .dots,
+  .bandBottom {
+    display: none;
+  }
+  .mid {
+    display: block;
+  }
+  .bandTop {
+    height: 52px;
+  }
+
+  .bar {
+    top: var(--inset);
+    bottom: auto;
+    height: 52px;
+  }
+  .lights {
+    inset-inline-start: auto;
+    inset-inline-end: 16px;
+    font-size: 0;
+    gap: 0;
+  }
+  .switch {
+    width: 26px;
+    height: 14px;
+  }
+  .switch::after {
+    width: 10px;
+    height: 10px;
+  }
+  :root[data-theme="dark"] .switch::after {
+    inset-inline-start: 14px;
+  }
+  .clock,
+  .place {
+    display: none;
+  }
+  .topLang {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset-inline-start: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    font: 11px / 1 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .nav {
+    top: auto;
+    bottom: var(--inset);
+    left: var(--inset);
+    right: var(--inset);
+    translate: none;
+    width: auto;
+  }
+  .tabs {
+    grid-template-columns: repeat(5, 1fr);
+    height: 56px;
+  }
+  .tabs > .lang {
+    display: none;
+  }
+}

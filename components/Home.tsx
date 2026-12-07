@@ -113,7 +113,7 @@ export function Home({
             <Tilt className={`${styles.stage} ${styles.fan}`}>
               <span className={styles.tint} style={{ "--tint": "var(--primary)", "--at": "15% 0%" } as React.CSSProperties} />
               {MAQZINO_SHOTS.map((src, i) => (
-                <div key={src} className={styles.phone}>
+                <div key={src} className={`phone-frame ${styles.phone}`}>
                   <img src={src} alt={i === 1 ? t.works.maqzino.screenshotAlt : ""} width={930} height={2000} loading="lazy" />
                 </div>
               ))}
@@ -150,7 +150,7 @@ export function Home({
                 </div>
                 <img src={BAMBOO_WEB[0]} alt={t.works.bamboo.webAlt} width={1600} height={830} loading="lazy" />
               </div>
-              <div className={styles.phone}>
+              <div className={`phone-frame ${styles.phone}`}>
                 <img src={BAMBOO_PHONE[1]} alt={t.works.bamboo.screenshotAlt} width={600} height={1290} loading="lazy" />
               </div>
             </Tilt>

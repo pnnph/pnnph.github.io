@@ -87,7 +87,7 @@ export function Gallery({
                 triggers.current[i] = el;
               }}
               type="button"
-              className={wide ? `${styles.thumb} ${styles.browser}` : `${styles.thumb} ${styles.phone}`}
+              className={wide ? `${styles.thumb} ${styles.browser}` : `phone-frame ${styles.thumb} ${styles.phone}`}
               onClick={() => setOpen(i)}
             >
               <img src={src} alt={captions[i]} width={width} height={height} loading="lazy" />

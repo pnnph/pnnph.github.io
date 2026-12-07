@@ -66,6 +66,18 @@ export function Frame({
     };
   }, [tab]);
 
+  // On phones the nav card sits under the sheet, so the sheet has to end where the card begins.
+  // Its height changes with the language and with the drawer, so it is measured.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const set = () => document.documentElement.style.setProperty("--nav-height", `${nav.offsetHeight}px`);
+    const ro = new ResizeObserver(set);
+    ro.observe(nav);
+    set();
+    return () => ro.disconnect();
+  }, []);
+
   // Tehran time, set after load so the static HTML never disagrees with the browser.
   useEffect(() => {
     const format = new Intl.DateTimeFormat(t.locale, {
@@ -169,6 +181,10 @@ export function Frame({
           {ui.lights}
         </button>
         <span className={styles.place}>{ui.place}</span>
+        {/* On phones the language link sits here, at the top of the sheet; the nav moves to the bottom. */}
+        <a href={otherLanguageHref} className={styles.topLang}>
+          {t.nav.switchLanguage}
+        </a>
         <span className={styles.clock}>{clock}</span>
       </div>
 
